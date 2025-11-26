@@ -1,6 +1,10 @@
-{ config, pkgs, ... }:
+{ config, pkgs, stylix, ... }:
 
 {
+  imports = [
+    stylix.homeManagerModules.stylix
+  ];
+
   home.username = "weaver";
   home.homeDirectory = "/home/weaver";
 
@@ -8,8 +12,9 @@
   home.stateVersion = "25.05";
   
   # Stylix
-  stylix.enable = true;
-
+  stylix = {
+    enable = true;
+  };
 
   # Example: add a package
   home.packages = with pkgs; [
