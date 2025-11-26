@@ -6,7 +6,11 @@
 
   programs.home-manager.enable = true;
   home.stateVersion = "25.05";
- 
+  
+  # Stylix
+  stylix.enable = true;
+
+
   # Example: add a package
   home.packages = with pkgs; [
     neofetch
