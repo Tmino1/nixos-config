@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./modules/stylix.nix
     ];
   
   # Nix settings
@@ -69,11 +70,6 @@
   environment.sessionVariables = {
     WLR_NO_HARDWARE_CURSORS = "1";
     WLR_RENDERER = "vulkan";
-  };
-
-  # Niri
-  programs.niri = {
-    enable = true;
   };
 
   # Enable CUPS to print documents.
