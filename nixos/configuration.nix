@@ -1,7 +1,3 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
 { config, pkgs, system, ... }:
 
 {
@@ -71,11 +67,6 @@
     WLR_RENDERER = "vulkan";
   };
 
-  # Niri
-  programs.niri = {
-    enable = true;
-  };
-
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
@@ -124,20 +115,8 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    niri
-    waybar
-    wayland
-    wayland-protocols
-    libdrm
-    mesa
-    libxkbcommon
-    libinput
-    udev
-    xorg.libX11
-    grim
-    slurp
-    alacritty
     git
+    niri
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
