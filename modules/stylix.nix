@@ -5,7 +5,12 @@
     enable = true;
     image = ./walls/abandoned.jpg;
     polarity = "dark";
-    cursor.package = pkgs.bibata-cursors;
+    
+    #rofi = {
+    #  enable = true;
+    #};
+
+
   };
 }
 
