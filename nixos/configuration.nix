@@ -44,8 +44,12 @@
 
 
   # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm.enable = true;
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
   services.desktopManager.plasma6.enable = true;
+  programs.xwayland.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -92,8 +96,8 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.weaver = {
     isNormalUser = true;
-    description = "arachne";
-    extraGroups = [ "networkmanager" "wheel" ];
+    description = "weaver";
+    extraGroups = [ "networkmanager" "wheel" "input" "video" "seat"];
     packages = with pkgs; [
       kdePackages.kate
     #  thunderbird
@@ -111,12 +115,13 @@
     enable = true;
     defaultEditor = true;
   };
-
+ 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     git
-    niri
+    wayland
+    xwayland
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -128,6 +133,11 @@
   # };
 
   # List services that you want to enable:
+  virtualisation.virtualbox.host.enable = true;
+  virtualisation.virtualbox.host.enableExtensionPack = true;
+  virtualisation.virtualbox.host.enableHardening = false;
+  users.extraGroups.vboxusers.members = [ "weaver" ];
+  boot.kernelModules = [ "vboxdrv" "vboxnetflt" "vboxnetadp" "vboxpci" ];
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;

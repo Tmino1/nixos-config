@@ -16,7 +16,7 @@
   home.stateVersion = "25.05";
 
   imports = [
-    ../modules/niri.nix  # Add this line
+    ../modules/niri.nix
     ../modules/wezterm/wezterm.nix
     # ... any other imports
   ];
@@ -24,8 +24,10 @@
 
   # Example: add a package
   home.packages = with pkgs; [
+    niri
     rofi-wayland
     xwayland-satellite
+    swaybg
   ];
 }
 

@@ -1,15 +1,34 @@
 { lib, config, pkgs, ... }:
 
 {
+  xdg.portal = {
+    enable = true;
+    xdgOpenUsePortal = true;
+    extraPortals = with pkgs; [
+      xdg-desktop-portal
+      xdg-desktop-portal-gnome
+    ];
+    config = {
+      niri.default = "gnome";
+      common.default = "gnome";
+      obs.default = "gnome";
+    };
+  };
+
   programs.niri = {
     #enable = true;
     package = pkgs.niri;  # Add this line
     
     # ... rest of your niri configuration ...
     settings = {
-      
-
+      outputs."eDP-1".scale = 2.0;
       prefer-no-csd = true;
+      
+      spawn-at-startup = [
+        { command = ["swaybg" "-i" "${./walls/abandoned.jpg}"]; }
+	{ command = ["xwayland-satellite"]; }
+	{ command = ["wezterm"]; }
+      ];
 
       binds = {
         # Applications
